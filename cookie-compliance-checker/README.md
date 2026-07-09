@@ -49,6 +49,15 @@ To build locally with the same base path used on GitHub Pages:
 GITHUB_PAGES=true npm run build
 ```
 
+## Mobile use
+
+The checker works on mobile, but setup is more involved than on desktop because phones don't have a bookmarks bar you can drag to.
+
+- **Demo mode** works on any device — tap "Try demo" to see a sample report.
+- **Real scans on mobile** require copying the bookmarklet and pasting it into a bookmark's URL field (see in-app instructions on a phone).
+- Use **Safari** (iOS) or **Chrome** (Android) — in-app browsers (Instagram, Facebook, etc.) usually block bookmarklets.
+- **Desktop is recommended** for regular auditing.
+
 ## Disclaimer
 
 This tool detects common technical patterns associated with GDPR cookie compliance issues. It is **not legal advice** — consult a privacy professional for formal compliance audits.
