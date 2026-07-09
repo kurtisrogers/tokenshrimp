@@ -1,22 +1,9 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { RawScanPayload, ScanResult } from '../types'
 import { analyzeCompliance } from '../gdpr/complianceChecker'
+import { parseScanFromSearch } from '../utils/scanPayload'
 
 const MESSAGE_TYPE = 'COOKIE_SCAN_RESULT'
-
-function parseScanFromUrl(): RawScanPayload | null {
-  const params = new URLSearchParams(window.location.search)
-  const encoded = params.get('scan')
-  if (!encoded) return null
-
-  try {
-    const payload = JSON.parse(atob(encoded)) as RawScanPayload
-    if (payload.type !== MESSAGE_TYPE) return null
-    return payload
-  } catch {
-    return null
-  }
-}
 
 export function useScanSession() {
   const [result, setResult] = useState<ScanResult | null>(null)
@@ -30,10 +17,10 @@ export function useScanSession() {
   }, [])
 
   useEffect(() => {
-    const fromUrl = parseScanFromUrl()
+    const fromUrl = parseScanFromSearch(window.location.search)
     if (fromUrl) {
       handlePayload(fromUrl)
-      window.history.replaceState({}, '', window.location.pathname)
+      window.history.replaceState({}, '', import.meta.env.BASE_URL)
     }
   }, [handlePayload])
 

@@ -1,4 +1,4 @@
-import { buildBookmarkletCode } from '../bookmarklet/scanner'
+import { useState } from 'react'
 
 interface ScanInstructionsProps {
   bookmarkletHref: string
@@ -6,13 +6,25 @@ interface ScanInstructionsProps {
 }
 
 export function ScanInstructions({ bookmarkletHref, isWaiting }: ScanInstructionsProps) {
+  const [copied, setCopied] = useState(false)
+
+  const copyBookmarklet = async () => {
+    try {
+      await navigator.clipboard.writeText(bookmarkletHref)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 2000)
+    } catch {
+      window.prompt('Copy this bookmarklet URL:', bookmarkletHref)
+    }
+  }
+
   return (
     <section className="instructions-panel">
       <h3>How to scan</h3>
       <ol className="instruction-steps">
         <li>
           <strong>Install the scanner bookmarklet</strong> — drag the button below to your
-          bookmarks bar (one-time setup).
+          bookmarks bar, or click &quot;Copy bookmarklet&quot; and create a bookmark manually.
         </li>
         <li>
           <strong>Enter a URL and click &quot;Start Scan&quot;</strong> — the site opens in a
@@ -25,10 +37,22 @@ export function ScanInstructions({ bookmarkletHref, isWaiting }: ScanInstruction
       </ol>
 
       <div className="bookmarklet-area">
-        <a className="btn btn-bookmarklet" href={bookmarkletHref}>
+        <a
+          className="btn btn-bookmarklet"
+          href={bookmarkletHref}
+          onClick={(event) => event.preventDefault()}
+          onDragStart={(event) => {
+            event.dataTransfer.setData('text/uri-list', bookmarkletHref)
+            event.dataTransfer.setData('text/plain', bookmarkletHref)
+          }}
+          draggable
+        >
           Cookie Scan
         </a>
         <p className="bookmarklet-hint">Drag this to your bookmarks bar</p>
+        <button type="button" className="btn btn-secondary btn-copy" onClick={copyBookmarklet}>
+          {copied ? 'Copied!' : 'Copy bookmarklet'}
+        </button>
       </div>
 
       {isWaiting && (
@@ -46,14 +70,10 @@ export function ScanInstructions({ bookmarkletHref, isWaiting }: ScanInstruction
         <summary>Why a bookmarklet?</summary>
         <p>
           Browsers block websites from reading cookies on other domains (same-origin policy).
-          The bookmarklet runs directly on the site you are testing, so it can inspect cookies
-          at the moment before consent — exactly when GDPR violations occur.
+          The bookmarklet loads a small scanner script on the site you are testing, so it can
+          inspect cookies at the moment before consent — exactly when GDPR violations occur.
         </p>
       </details>
     </section>
   )
-}
-
-export function getBookmarkletHref(): string {
-  return buildBookmarkletCode(window.location.origin)
 }
