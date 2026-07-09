@@ -4,6 +4,8 @@
 
 A client-side GDPR cookie compliance checker lives in [`cookie-compliance-checker/`](./cookie-compliance-checker/).
 
+**Live demo:** https://kurtisrogers.github.io/tokenshrimp/
+
 ```bash
 cd cookie-compliance-checker && npm install && npm run dev
 ```

@@ -37,6 +37,18 @@ npm run test     # Run unit tests
 npm run preview  # Preview production build
 ```
 
+## Deployment
+
+The app deploys automatically to GitHub Pages on pushes to `main`.
+
+**Live site:** https://kurtisrogers.github.io/tokenshrimp/
+
+To build locally with the same base path used on GitHub Pages:
+
+```bash
+GITHUB_PAGES=true npm run build
+```
+
 ## Disclaimer
 
 This tool detects common technical patterns associated with GDPR cookie compliance issues. It is **not legal advice** — consult a privacy professional for formal compliance audits.
